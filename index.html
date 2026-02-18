@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Pelajar Profesional</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Montserrat',sans-serif;
+  scroll-behavior:smooth;
+}
+
+body{
+  background: linear-gradient(-45deg,#dff6ff,#c7e9ff,#d8e2ff,#e0c3fc);
+  background-size:400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color:#0f172a;
+  overflow-x:hidden;
+}
+
+/* Background Animation */
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* SCROLL PROGRESS BAR */
+#progressBar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:4px;
+  width:0%;
+  background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+  z-index:2000;
+}
+
+/* NAVBAR */
+nav{
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  background:rgba(15,23,42,0.7);
+  backdrop-filter:blur(12px);
+  padding:20px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:0.4s;
+  transform:translateY(-100%);
+  animation:slideDown 1s forwards;
+  z-index:1000;
+}
+
+@keyframes slideDown{
+  to{ transform:translateY(0); }
+}
+
+nav.scrolled{
+  background:rgba(2,6,23,0.9);
+  padding:15px 50px;
+}
+
+nav h2{
+  color:white;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+}
+
+nav ul li{
+  margin-left:25px;
+}
+
+nav ul li a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  position:relative;
+  transition:0.3s;
+}
+
+nav ul li a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0%;
+  height:2px;
+  background:#38bdf8;
+  transition:0.3s;
+}
+
+nav ul li a:hover{
+  color:#38bdf8;
+}
+
+nav ul li a:hover::after{
+  width:100%;
+}
+
+/* HEADER */
+header{
+  padding-top:150px;
+  text-align:center;
+  padding-bottom:50px;
+}
+
+header h1{
+  font-size:34px;
+  font-weight:700;
+  text-shadow:0 0 15px rgba(139,92,246,0.3);
+}
+
+header p{
+  margin-top:8px;
+  font-weight:400;
+  opacity:0.8;
+}
+
+.photo-frame{
+  width:200px;
+  height:240px;
+  margin:30px auto;
+  border-radius:18px;
+  overflow:hidden;
+  border:3px solid rgba(255,255,255,0.6);
+  box-shadow:0 0 25px rgba(139,92,246,0.3);
+  transition:0.4s;
+}
+
+.photo-frame:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 35px rgba(56,189,248,0.5);
+}
+
+.photo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* SECTION */
+section{
+  max-width:900px;
+  margin:40px auto;
+  padding:35px;
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(15px);
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.1);
+  opacity:0;
+  transform:translateY(50px);
+  transition:0.8s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+section h2{
+  margin-bottom:20px;
+  font-weight:600;
+  border-left:6px solid #8b5cf6;
+  padding-left:12px;
+  color:#1e3a8a;
+}
+
+/* DATA */
+.data-table td{
+  padding:10px 0;
+  font-size:15px;
+}
+
+/* SKILL */
+.skill{
+  margin-bottom:22px;
+}
+
+.skill-name{
+  margin-bottom:6px;
+  font-weight:500;
+}
+
+.skill-bar{
+  width:100%;
+  height:12px;
+  background:#e2e8f0;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.skill-progress{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#38bdf8,#8b5cf6);
+  transition:1.5s ease;
+  box-shadow:0 0 15px rgba(139,92,246,0.4);
+}
+
+/* PROJECT */
+.project, .Prestasi{
+  background:linear-gradient(135deg,#e0f2ff,#ede9fe);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+  transition:0.4s;
+}
+
+.project:hover, .Prestasi:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* BUTTON */
+.whatsapp-btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:14px 25px;
+  background:linear-gradient(45deg,#25d366,#1ebe5d);
+  color:white;
+  text-decoration:none;
+  border-radius:12px;
+  font-weight:600;
+  transition:0.3s;
+  box-shadow:0 0 20px rgba(37,211,102,0.4);
+}
+
+.whatsapp-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px rgba(37,211,102,0.6);
+}
+
+footer{
+  text-align:center;
+  padding:40px;
+  font-size:14px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div id="progressBar"></div>
+
+<nav id="navbar">
+  <h2>PORTOFOLIO</h2>
+  <ul>
+    <li><a href="#data">Data Diri</a></li>
+    <li><a href="#skill">Skill</a></li>
+    <li><a href="#proyek">Proyek</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>JHOSUA BAEHA</h1>
+  <p>Pelajar | Sekolah SMP NEGERI 3 GUNUNGSITOLI</p>
+
+  <div class="photo-frame">
+    <img src="IMG-20260218-WA0000.jpg" alt="Foto">
+  </div>
+</header>
+
+<section id="data">
+  <h2>Data Diri</h2>
+  <table class="data-table">
+    <tr><td>Nama Lengkap</td><td>: Jhosua Baeha</td></tr>
+    <tr><td>Tempat, Tanggal Lahir</td><td>: Padang, 13-04-2012</td></tr>
+    <tr><td>Jenis Kelamin</td><td>: Laki-Laki</td></tr>
+    <tr><td>Alamat</td><td>: Nias, Sumatera Utara</td></tr>
+    <tr><td>Agama</td><td>: Kristen</td></tr>
+    <tr><td>Kewarganegaraan</td><td>: Indonesia</td></tr>
+  </table>
+</section>
+
+<section id="skill">
+  <h2>Keahlian</h2>
+
+  <div class="skill">
+    <div class="skill-name">IPA (Biologi)</div>
+    <div class="skill-bar">
+      <div class="skill-progress" data-width="90%"></div>
+    </div>
+  </div>
+
+  <div class="skill">
+    <div class="skill-name">Matematika</div>
+    <div class="skill-bar">
+      <div class="skill-progress" data-width="60%"></div>
+    </div>
+  </div>
+
+  <div class="skill">
+    <div class="skill-name">CODING</div>
+    <div class="skill-bar">
+      <div class="skill-progress" data-width="80%"></div>
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <h2>Prestasi</h2>
+
+  <div class="project">
+    <strong>Medali Perunggu</strong>
+    <p>Peraih Medali Perunggu Olimpiade IPA Organisasi LKN.</p>
+  </div>
+
+  <div class="Prestasi">
+    <strong>Sertifikat</strong>
+    <p>Peraih Sertifikat Olimpiade Matematika & B.ingg.</p>
+  </div>
+</section>
+
+<section id="kontak">
+  <h2>Kontak</h2>
+  <p>Email: jhosuabaeha@gmail.com</p>
+  <p>WhatsApp: 085122368510</p>
+
+  <a class="whatsapp-btn" href="https://wa.me/6285122368510" target="_blank">
+    Chat WhatsApp
+  </a>
+</section>
+
+<footer>
+  © 2026 Jhosua Baeha - Portofolio Pelajar
+</footer>
+
+<script>
+// Navbar scroll effect
+window.addEventListener("scroll",function(){
+  document.getElementById("navbar").classList.toggle("scrolled",window.scrollY>50);
+});
+
+// Scroll progress bar
+window.onscroll=function(){
+  let winScroll=document.body.scrollTop||document.documentElement.scrollTop;
+  let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  let scrolled=(winScroll/height)*100;
+  document.getElementById("progressBar").style.width=scrolled+"%";
+};
+
+// Fade sections
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+  const trigger=window.innerHeight*0.85;
+  sections.forEach(section=>{
+    const top=section.getBoundingClientRect().top;
+    if(top<trigger){
+      section.classList.add("show");
+    }
+  });
+});
+
+// Skill animation
+const skills=document.querySelectorAll(".skill-progress");
+window.addEventListener("scroll",()=>{
+  skills.forEach(skill=>{
+    const top=skill.getBoundingClientRect().top;
+    if(top<window.innerHeight-50){
+      skill.style.width=skill.getAttribute("data-width");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
